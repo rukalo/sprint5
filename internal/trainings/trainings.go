@@ -38,6 +38,9 @@ func (t *Training) Parse(datastring string) (err error) {
 	if err != nil {
 		return err
 	}
+	if duration <= 0 {
+		return fmt.Errorf("продолжительность не может быть меньше 0")
+	}
 
 	t.Steps = steps
 	t.TrainingType = data[1]
@@ -68,13 +71,7 @@ func (t Training) ActionInfo() (string, error) {
 		return "", fmt.Errorf("неизвестный тип тренировки")
 	}
 
-	result := fmt.Sprintf(`
-	Тип тренировки: %s
-	Длительность: %2.f ч.
-	Дистанция: %2.f.
-	Скорость: %2.f км/ч
-	Сожгли калорий: %2.f 
-	`, t.TrainingType, t.Duration.Hours(), distance, meanSpeed, calories)
+	result := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration.Hours(), distance, meanSpeed, calories)
 
 	return result, nil
 }

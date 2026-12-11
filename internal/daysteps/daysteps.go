@@ -37,6 +37,10 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return err
 	}
 
+	if duration <= 0 {
+		return fmt.Errorf("продолжительность не может быть меньше 0")
+	}
+
 	ds.Steps = steps
 	ds.Duration = duration
 	return nil
@@ -49,11 +53,7 @@ func (ds DaySteps) ActionInfo() (string, error) {
 		return "", err
 	}
 
-	result := fmt.Sprintf(`
-	Количество шагов: %d.
-	Дистанция составила %2.f км.
-	Вы сожгли %2.f ккал. 
-	`, ds.Steps, distance, calories)
+	result := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", ds.Steps, distance, calories)
 
 	return result, nil
 }

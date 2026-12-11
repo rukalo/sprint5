@@ -64,7 +64,7 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 		return 0
 	}
 
-	if duration != 0 {
+	if duration > 0 {
 		d := Distance(steps, height)
 		return d / duration.Hours()
 	}
